@@ -1,0 +1,26 @@
+name: on-call
+
+# Runs the checkout service's tests on every pull request that touches the
+# on-call example, so a fix an agent proposes shows whether it holds.
+on:
+  pull_request:
+    paths:
+      - "on-call/**"
+      - ".github/workflows/on-call.yml"
+  push:
+    branches: [main]
+    paths:
+      - "on-call/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s on-call/service/tests -v
