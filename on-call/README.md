@@ -19,28 +19,19 @@ In your system's console:
    | `gh.push_files` | Push the fix and its test | A person, with a passkey |
    | `gh.create_pull_request` | Propose the fix | A person, with a passkey |
 
-3. **Make the agent,** in one of two ways. [`agent.md`](agent.md) holds its settings at the top and its instructions below, and both ways use it. Either way, you can change its settings in the console afterwards.
+3. **Make the agent.** [`agent.md`](agent.md) holds its settings at the top and its instructions below. It uses your system's model, so pick a capable one when you make the system, such as `claude-sonnet-5-5` or `deepseek-v4-pro`. Make it in any of these ways, and change its settings in the console afterwards:
 
-   **With Claude Code** and the AgentFellows plugin, from a copy of this repository:
+   - **With one command,** from a copy of this repository:
 
-   ```
-   /plugin install agentfellows --marketplace agentfellows/agentfellows
-   /agentfellows:new-agent on-call/agent.md
-   ```
+     ```sh
+     fella agents add on-call/agent.md -c ~/my-desk/fella.toml
+     ```
 
-   Claude checks the five tools are switched on, makes the agent with its settings through the API, and says where to find it in the console. It never asks for your GitHub token or any other key.
+   - **With a coding agent,** such as OpenCode, Codex or Claude Code, in a copy of this repository: ask it to make the on-call agent on your system. [`AGENTS.md`](../AGENTS.md) tells it to run the command above. With Claude Code, the AgentFellows plugin's `/agentfellows:new-agent on-call/agent.md` does the same.
 
-   **In the console:** on the Agents page, choose **New agent**, name it On-call, and choose **Make it**. On the settings page that opens:
+   - **In the console:** on the Agents page, choose **New agent**, name it On-call, and choose **Make it**. On the settings page that opens, paste everything in `agent.md` below its second `---` line as the **Instructions**, choose your provider profile and model, `claude-code` as the **Harness**, untick *Start with its role's tools* and tick the five tools above, and set the **Daily budget** to $2. Then choose **Save as revision 1**.
 
-   - **Instructions:** paste everything in `agent.md` below its second `---` line.
-   - **Model:** your provider profile, with a capable model such as `claude-sonnet-5-5`.
-   - **Harness:** `claude-code`.
-   - **Tools:** untick *Start with its role's tools*, then tick the five tools above.
-   - **Daily budget:** $2.
-
-   Then choose **Save as revision 1**.
-
-   `/agentfellows:new-agent` and the console's **New agent** come after AgentFellows 0.4.2. On 0.4.2, make the agent through the API's `POST /v1/members`, then set it up on its settings page as above.
+   `fella agents add`, the plugin's command and the console's **New agent** come with AgentFellows 0.4.3.
 
 ## Running it
 

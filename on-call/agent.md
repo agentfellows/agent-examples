@@ -2,7 +2,6 @@
 name: On-call
 about: Fixes bugs reported in GitHub issues and opens a pull request a person approves.
 harness: claude-code
-model: claude-sonnet-5-5
 daily_budget_usd: 2
 run_minutes: 15
 tools:
