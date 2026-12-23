@@ -19,7 +19,28 @@ In your system's console:
    | `gh.push_files` | Push the fix and its test | A person, with a passkey |
    | `gh.create_pull_request` | Propose the fix | A person, with a passkey |
 
-3. **Make the agent.** On the Agents page, make an agent named On-call, give it the instructions in [`agent.md`](agent.md), and give it the five tools above. It works best on a capable model, such as Claude Sonnet.
+3. **Make the agent,** in one of two ways. [`agent.md`](agent.md) holds its settings at the top and its instructions below, and both ways use it. Either way, you can change its settings in the console afterwards.
+
+   **With Claude Code** and the AgentFellows plugin, from a copy of this repository:
+
+   ```
+   /plugin install agentfellows --marketplace agentfellows/agentfellows
+   /agentfellows:new-agent on-call/agent.md
+   ```
+
+   Claude checks the five tools are switched on, makes the agent with its settings through the API, and says where to find it in the console. It never asks for your GitHub token or any other key.
+
+   **In the console:** on the Agents page, choose **New agent**, name it On-call, and choose **Make it**. On the settings page that opens:
+
+   - **Instructions:** paste everything in `agent.md` below its second `---` line.
+   - **Model:** your provider profile, with a capable model such as `claude-sonnet-5-5`.
+   - **Harness:** `claude-code`.
+   - **Tools:** untick *Start with its role's tools*, then tick the five tools above.
+   - **Daily budget:** $2.
+
+   Then choose **Save as revision 1**.
+
+   `/agentfellows:new-agent` and the console's **New agent** come after AgentFellows 0.4.2. On 0.4.2, make the agent through the API's `POST /v1/members`, then set it up on its settings page as above.
 
 ## Running it
 
