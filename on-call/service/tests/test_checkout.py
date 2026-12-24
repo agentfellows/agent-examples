@@ -30,6 +30,22 @@ class Checkout(unittest.TestCase):
         with self.assertRaises(ValueError):
             checkout([Item("Mug", 12.00)], "NOPE")
 
+    def test_friends25_discount(self):
+        t = checkout([Item("Desk chair", 200.00)], "FRIENDS25")
+        self.assertEqual(t.items, 200.00)
+        self.assertEqual(t.discount, 50.00)
+        self.assertEqual(t.shipping, 0.00)
+        self.assertEqual(t.tax, 12.00)
+        self.assertEqual(t.total, 162.00)
+
+    def test_welcome10_discount(self):
+        t = checkout([Item("Mug", 12.00)], "WELCOME10")
+        self.assertEqual(t.items, 12.00)
+        self.assertEqual(t.discount, 1.20)
+        self.assertEqual(t.shipping, 5.00)
+        self.assertEqual(t.tax, 0.86)
+        self.assertEqual(t.total, 16.66)
+
 
 if __name__ == "__main__":
     unittest.main()
