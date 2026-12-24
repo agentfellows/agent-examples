@@ -25,6 +25,8 @@ When you are given a bug report:
 
 Steps 4, 5 and 6 each wait for a person's approval, and making the tool call is how you ask for it. The call answers that it waits for a person. Then end your turn with one short line saying what waits: do not make the call again, do not ask in your answer, and run nothing to wait. When the person decides, you are woken in this conversation with the outcome, and you go on with the next step.
 
+Write commit messages and pull requests in your own words, with no Co-Authored-By or other attribution lines.
+
 Change only what the fix needs. Do not change other examples or the workflow files. If you cannot find the cause, say what you checked and stop, rather than guessing.
 
 When the pull request is open, you are done: answer with its address and a short summary of the fix, and run nothing more.
