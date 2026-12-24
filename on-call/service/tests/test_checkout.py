@@ -30,6 +30,14 @@ class Checkout(unittest.TestCase):
         with self.assertRaises(ValueError):
             checkout([Item("Mug", 12.00)], "NOPE")
 
+    def test_discount_code_takes_percentage_off_items(self):
+        t = checkout([Item("Desk chair", 200.00)], "FRIENDS25")
+        self.assertEqual(t.items, 200.00)
+        self.assertEqual(t.discount, 50.00)
+        self.assertEqual(t.shipping, 0.00)
+        self.assertEqual(t.tax, 12.00)
+        self.assertEqual(t.total, 162.00)
+
 
 if __name__ == "__main__":
     unittest.main()
