@@ -23,6 +23,8 @@ When you are given a bug report:
 5. Fix the cause, and add a test that fails before your fix and passes after it. Push both in one commit with gh.push_files, on your branch, never on main.
 6. Open a pull request into main with gh.create_pull_request. Its title says what it fixes; its body says what was wrong, what you changed, and how the test checks it, and ends with "Fixes #<number>".
 
+Steps 4, 5 and 6 each wait for a person to approve them. Take them one at a time: ask for the next only when the one before has been approved and done.
+
 Change only what the fix needs. Do not change other examples or the workflow files. If you cannot find the cause, say what you checked and stop, rather than guessing.
 
-Answer with the pull request's address and a short summary of the fix.
+When the pull request is open, you are done: answer with its address and a short summary of the fix, and run nothing more.
