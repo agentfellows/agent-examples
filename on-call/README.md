@@ -1,6 +1,6 @@
 # On-call helper
 
-An agent that takes a bug report and comes back with a fix. It reads the issue, reads the code, finds the cause, writes the fix and a test that would have caught it, and opens a pull request. Pushing the change and opening the pull request each wait for a person, who approves with their passkey.
+An agent that takes a bug report and comes back with a fix. It reads the issue, reads the code, finds the cause, writes the fix and a test that would have caught it, and opens a pull request. Making its branch, pushing the change and opening the pull request each wait for a person, who approves with their passkey.
 
 The code it works on is [`service/`](service/), a small checkout service: the total a customer pays for an order, with discount codes, shipping and tax. Its tests run on every pull request, so a proposed fix shows whether it holds.
 
@@ -15,9 +15,10 @@ In your system's console:
    |---|---|---|
    | `gh.issue_read` | Read the bug report | None |
    | `gh.get_file_contents` | Read the code | None |
-   | `gh.create_branch` | A branch for the fix | None |
+   | `gh.create_branch` | A branch for the fix | A person, with a passkey |
    | `gh.push_files` | Push the fix and its test | A person, with a passkey |
    | `gh.create_pull_request` | Propose the fix | A person, with a passkey |
+   | `gh.list_pull_requests` | Find the pull request's address | None |
 
 3. **Make the agent.** [`agent.md`](agent.md) holds its settings at the top and its instructions below. It uses your system's model, so pick a capable one when you make the system, such as `claude-sonnet-5-5` or `deepseek-v4-pro`. Make it in any of these ways, and change its settings in the console afterwards:
 
@@ -39,7 +40,7 @@ Open an issue in this repository describing the bug, then start a run with a tas
 
 > Issue #1 in agentfellows/agent-examples reports wrong totals with discount codes. Find the cause and propose a fix.
 
-Watch the run in the console. When the agent wants to push its fix and open the pull request, each step shows on the Approvals page for you to approve or decline.
+Watch the run in the console. When the agent wants to make its branch, push its fix and open the pull request, each step shows on the Approvals page for you to approve or decline. After each approval the agent picks up where it left off.
 
 ## The bug
 
