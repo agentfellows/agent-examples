@@ -47,7 +47,7 @@ def discount_for(code: str | None, amount: float) -> float:
     percent = DISCOUNT_CODES.get(code.upper())
     if percent is None:
         raise ValueError(f"unknown discount code: {code}")
-    return percent
+    return amount * percent / 100
 
 
 def checkout(items: list[Item], code: str | None = None) -> Total:
