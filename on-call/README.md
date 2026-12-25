@@ -8,7 +8,7 @@ The code it works on is [`service/`](service/), a small checkout service: the to
 
 In your system's console:
 
-1. **Add GitHub's MCP server.** On the Tools page, add an MCP server at `https://api.githubcopilot.com/mcp/`, signed in with a key in a header: `Authorization`, with `Bearer ` and a fine-grained GitHub token. Limit the token to this repository, with read and write on Contents and Pull requests, and read on Issues. Name it something other than `github`, which the built-in GitHub connector holds, such as `gh`.
+1. **Add GitHub's MCP server.** On the Tools page, add an MCP server at `https://api.githubcopilot.com/mcp/`, signed in with a key in a header: `Authorization`, with `Bearer ` and a fine-grained GitHub token. Limit the token to this repository, with read and write on Contents and Pull requests, and read on Issues. Name it something other than `github`, which the built-in GitHub connector holds, such as `gh`. Then, on the server's page, add `github.com` under **Addresses agents may hear after an approval**. GitHub's server answers with addresses on `github.com`, so this lets the agent hear its pull request's address once you approve it.
 2. **Switch on its tools,** only these:
 
    | Tool | What for | Approval |
@@ -18,7 +18,6 @@ In your system's console:
    | `gh.create_branch` | A branch for the fix | A person, with a passkey |
    | `gh.push_files` | Push the fix and its test | A person, with a passkey |
    | `gh.create_pull_request` | Propose the fix | A person, with a passkey |
-   | `gh.list_pull_requests` | Find the pull request's address | None |
 
 3. **Make the agent.** [`agent.md`](agent.md) holds its settings at the top and its instructions below. It uses your system's model, so pick a capable one when you make the system, such as `claude-sonnet-5-5` or `deepseek-v4-pro`. Make it in any of these ways, and change its settings in the console afterwards:
 
@@ -32,7 +31,7 @@ In your system's console:
 
    - **In the console:** on the Agents page, choose **New agent**, name it On-call, and choose **Make it**. On the settings page that opens, paste everything in `agent.md` below its second `---` line as the **Instructions**, choose your provider profile and model, `claude-code` as the **Harness**, untick *Start with its role's tools* and tick the five tools above, and set the **Daily budget** to $2. Then choose **Save as revision 1**.
 
-   `fella agents add`, the plugin's command and the console's **New agent** come with AgentFellows 0.4.3.
+   `fella agents add`, the plugin's command and the console's **New agent** come with AgentFellows 0.4.3, and the addresses an agent may hear with AgentFellows 0.4.5.
 
 ## Running it
 
