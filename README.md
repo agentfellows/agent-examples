@@ -7,6 +7,7 @@ These examples are also where the agents do their work. An agent may read this r
 | Example | What the agent does |
 |---|---|
 | [`on-call/`](on-call/) | Reads a bug report, finds the cause in a small checkout service, and proposes a fix with a test, as a pull request. |
+| [`planner/`](planner/) | Plans a piece of work as milestones on a canvas, asks one question at a time with a recommendation, and builds the next canvas on the person's choice. |
 
 ## Trying one
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planner</title>
+  <style>
+    :root { color-scheme: light dark; --ink: #1c1c1c; --paper: #fafaf8; --soft: #6b6b66; --line: #d9d9d3; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #ededea; --paper: #141414; --soft: #9a9a94; --line: #333330; } }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Georgia, serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    h1 { font-weight: 600; margin: 0 0 .25rem; }
+    p.lead { color: var(--soft); margin: 0 0 1.5rem; }
+    form.ask { display: flex; gap: .5rem; margin-bottom: 1rem; }
+    form.ask input { flex: 1; padding: .6rem .75rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; }
+    button { font: inherit; color: var(--paper); background: var(--ink); border: 0; border-radius: 6px; padding: .6rem 1rem; cursor: pointer; }
+    button[disabled] { opacity: .5; cursor: default; }
+    #status { color: var(--soft); min-height: 1.5rem; font-size: .9rem; }
+    section.canvas { margin: 1.5rem 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+    section.canvas > header { display: flex; gap: .5rem; align-items: baseline; color: var(--soft); font-size: .85rem; margin-bottom: .5rem; }
+    .mark { border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; }
+    pre.text { white-space: pre-wrap; font: inherit; margin: 0 0 1rem; }
+    form.reply fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 0 0 .75rem; }
+    form.reply textarea { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; margin-bottom: .5rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Planner</h1>
+    <p class="lead">Say what you would like to plan. The answer arrives as a plan, and when a choice is yours, it asks.</p>
+    <form class="ask" id="ask">
+      <input id="task" name="task" maxlength="1000" placeholder="Plan our move to a new city in March" required>
+      <button type="submit" id="go">Plan it</button>
+    </form>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="plan"></div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

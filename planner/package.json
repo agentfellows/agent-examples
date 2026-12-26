@@ -1,0 +1,20 @@
+{
+  "name": "planner",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An example application on AgentFellows: a person asks for a plan and the agent shows it on a canvas, questions included",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@agentfellows/sdk": "0.4.5",
+    "agent-canvas": "github:agentfellows/agent-canvas#c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c"
+  }
+}
