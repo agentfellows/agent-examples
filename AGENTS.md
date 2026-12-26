@@ -1,6 +1,6 @@
 # For coding agents
 
-This repository holds examples of agents built on [AgentFellows](https://agentfellows.dev). Each example's folder has an `agent.md`: the agent's settings between `---` lines at the top, its instructions below.
+This repository holds examples of agents built on [AgentFellows](https://agentfellows.dev). Each example's folder has an `agent.md`: the agent's settings between `---` lines at the top, its instructions below. The exception is `planner/`, whose agent is made by a script its README describes, because `fella agents add` does not set `canvas` yet.
 
 ## Making an example's agent
 

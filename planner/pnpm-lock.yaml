@@ -1,0 +1,86 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@agentfellows/sdk':
+        specifier: 0.4.5
+        version: 0.4.5
+      agent-canvas:
+        specifier: github:agentfellows/agent-canvas#c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c
+        version: https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c
+
+packages:
+
+  '@agentfellows/sdk@0.4.5':
+    resolution: {integrity: sha512-0hteSEV8f7A6p0uzZ//5SE0ikhRVxmA8C5v+IMXjwTdx2nf1eoRVlH72fijcPCuSmjfqv3s45mQqLjAACCH0kA==}
+    engines: {node: '>=24'}
+
+  agent-canvas@https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c:
+    resolution: {gitHosted: true, integrity: sha512-JB/bxkHWcX9yGUiSg53qNbP5gKZjehasIRa++EDqo9keB0sxMmevGufweB+yjH49HW1WJn7O6aTblEFTDnC0qA==, tarball: https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c}
+    version: 0.1.0
+    engines: {node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
+  ajv@8.20.0:
+    resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
+
+  fast-deep-equal@3.1.3:
+    resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
+
+  fast-uri@3.1.9:
+    resolution: {integrity: sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==}
+
+  json-schema-traverse@1.0.0:
+    resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
+
+  openapi-fetch@0.17.0:
+    resolution: {integrity: sha512-PsbZR1wAPcG91eEthKhN+Zn92FMHxv+/faECIwjXdxfTODGSGegYv0sc1Olz+HYPvKOuoXfp+0pA2XVt2cI0Ig==}
+
+  openapi-typescript-helpers@0.1.0:
+    resolution: {integrity: sha512-OKTGPthhivLw/fHz6c3OPtg72vi86qaMlqbJuVJ23qOvQ+53uw1n7HdmkJFibloF7QEjDrDkzJiOJuockM/ljw==}
+
+  require-from-string@2.0.2:
+    resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
+    engines: {node: '>=0.10.0'}
+
+snapshots:
+
+  '@agentfellows/sdk@0.4.5':
+    dependencies:
+      openapi-fetch: 0.17.0
+
+  agent-canvas@https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c:
+    dependencies:
+      ajv: 8.20.0
+
+  ajv@8.20.0:
+    dependencies:
+      fast-deep-equal: 3.1.3
+      fast-uri: 3.1.9
+      json-schema-traverse: 1.0.0
+      require-from-string: 2.0.2
+
+  fast-deep-equal@3.1.3: {}
+
+  fast-uri@3.1.9: {}
+
+  json-schema-traverse@1.0.0: {}
+
+  openapi-fetch@0.17.0:
+    dependencies:
+      openapi-typescript-helpers: 0.1.0
+
+  openapi-typescript-helpers@0.1.0: {}
+
+  require-from-string@2.0.2: {}

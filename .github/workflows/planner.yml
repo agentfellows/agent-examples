@@ -1,0 +1,32 @@
+name: planner
+
+# Runs the planner's tests on every pull request that touches it. They need
+# no model: the backend runs against a stand-in for AgentFellows.
+on:
+  pull_request:
+    paths:
+      - "planner/**"
+      - ".github/workflows/planner.yml"
+  push:
+    branches: [main]
+    paths:
+      - "planner/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - run: pnpm install --frozen-lockfile
+        working-directory: planner
+      - run: pnpm test
+        working-directory: planner
