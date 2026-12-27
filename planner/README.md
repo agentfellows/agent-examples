@@ -62,7 +62,7 @@ await orThrow(fella.POST("/v1/keys", { body: { name: "Planner answers", scopes: 
 
 ## The agent's settings
 
-The planner is one agent with `canvas` set to `on`, which gives its runs the `show` tool and short instructions on when to use each block. Its own instructions are in [`instructions.md`](instructions.md). They ask for the plan as milestones, one question at a time with a recommendation, an end to the turn after a question, and a next canvas built on the person's choice.
+The planner is one agent with `canvas` set to `on`, which gives its runs the `show` tool and short instructions on when to use each block. Its own instructions are in [`instructions.md`](instructions.md). They ask for the plan as milestones, one question at a time with a recommendation, an end to the turn after a question, and a next canvas built on the person's choice. It has no built-in tools of its harness (`builtins` set to `none`): a planner only needs to show canvases, so it has no shell and never waits on a command for someone's approval.
 
 [`scripts/setup.js`](scripts/setup.js) makes the agent for you:
 

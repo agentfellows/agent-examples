@@ -6,6 +6,11 @@
 // PLANNER_PROFILE names the provider profile (the project's only one when
 // not given), PLANNER_MODEL the model, PLANNER_HARNESS the harness
 // (claude-code by default) and PLANNER_NAME the agent's name.
+//
+// A planner only shows canvases, so it is given no built-in tools of its
+// harness (`builtins: none`): no shell and no files, only the server's
+// tools. It then never waits on a command for someone's approval. pi
+// reaches tools through its shell, so on pi the harness keeps its own.
 
 import { readFile } from "node:fs/promises";
 import { createClient, orThrow } from "@agentfellows/sdk";
@@ -44,6 +49,10 @@ const agent = await orThrow(
   fella.POST("/v1/members", { body: { kind: "agent", name, group_id: group.id } }),
 );
 
+// The harnesses that can run without their own tools.
+const NO_SHELL_HARNESSES = ["claude-code", "opencode", "kodelet", "goose"];
+const harness = process.env.PLANNER_HARNESS?.trim() || "claude-code";
+
 await orThrow(
   fella.PUT("/v1/agents/{id}/settings", {
     params: { path: { id: agent.id } },
@@ -51,7 +60,8 @@ await orThrow(
       instructions: await readFile(new URL("../instructions.md", import.meta.url), "utf8"),
       profile_id: profile.id,
       model: process.env.PLANNER_MODEL?.trim() || undefined,
-      harness: process.env.PLANNER_HARNESS?.trim() || "claude-code",
+      harness,
+      builtins: NO_SHELL_HARNESSES.includes(harness) ? "none" : undefined,
       canvas: "on",
       daily_budget_usd: 2,
       run_minutes: 15,
