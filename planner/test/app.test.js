@@ -66,7 +66,7 @@ before(async () => {
     fella: createClient({ baseUrl: url, key: "key-main" }),
     answers: createClient({ baseUrl: url, key: "key-answers" }),
     agent: AGENT,
-    rendererDir: new URL("../node_modules/agent-canvas/renderer", import.meta.url).pathname,
+    rendererDir: new URL("../node_modules/@agentfellows/canvas/renderer", import.meta.url).pathname,
   });
   await new Promise((ok) => app.listen(0, "127.0.0.1", ok));
   base = `http://127.0.0.1:${app.address().port}`;

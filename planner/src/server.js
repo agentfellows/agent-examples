@@ -31,7 +31,7 @@ const hasAnswerKey = process.env.PLANNER_ANSWER_KEY || process.env.PLANNER_ANSWE
 const answerKey = hasAnswerKey ? await key("PLANNER_ANSWER_KEY") : main;
 
 // The renderer is plain ES modules, so the page loads them as they are.
-const rendererDir = `${dirname(createRequire(import.meta.url).resolve("agent-canvas/package.json"))}/renderer`;
+const rendererDir = `${dirname(createRequire(import.meta.url).resolve("@agentfellows/canvas/package.json"))}/renderer`;
 
 const port = Number(env("PLANNER_PORT", "7100"));
 createApp({
