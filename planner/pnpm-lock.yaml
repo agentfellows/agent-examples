@@ -8,22 +8,17 @@ importers:
 
   .:
     dependencies:
+      '@agentfellows/canvas':
+        specifier: 0.1.0
+        version: 0.1.0
       '@agentfellows/sdk':
-        specifier: 0.4.5
-        version: 0.4.5
-      agent-canvas:
-        specifier: github:agentfellows/agent-canvas#c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c
-        version: https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c
+        specifier: 0.5.0
+        version: 0.5.0
 
 packages:
 
-  '@agentfellows/sdk@0.4.5':
-    resolution: {integrity: sha512-0hteSEV8f7A6p0uzZ//5SE0ikhRVxmA8C5v+IMXjwTdx2nf1eoRVlH72fijcPCuSmjfqv3s45mQqLjAACCH0kA==}
-    engines: {node: '>=24'}
-
-  agent-canvas@https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c:
-    resolution: {gitHosted: true, integrity: sha512-JB/bxkHWcX9yGUiSg53qNbP5gKZjehasIRa++EDqo9keB0sxMmevGufweB+yjH49HW1WJn7O6aTblEFTDnC0qA==, tarball: https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c}
-    version: 0.1.0
+  '@agentfellows/canvas@0.1.0':
+    resolution: {integrity: sha512-Sbdxz/RwIYUsk3duOwkpMiD6dt8L3vRRbGpKK722ojS016oK4JrMAF1cpymwszRP8rLc97XUFNiVhRnhGrABpA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -31,6 +26,10 @@ packages:
     peerDependenciesMeta:
       react:
         optional: true
+
+  '@agentfellows/sdk@0.5.0':
+    resolution: {integrity: sha512-Q9Qts+kB/UGiro+nNVaVQcB6lAc5ip0qHOID1tFP4kzWUYFBg2Yqp18qES7CZrEy5npGa8moqi4eS24gz9+4xw==}
+    engines: {node: '>=24'}
 
   ajv@8.20.0:
     resolution: {integrity: sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==}
@@ -56,13 +55,13 @@ packages:
 
 snapshots:
 
-  '@agentfellows/sdk@0.4.5':
-    dependencies:
-      openapi-fetch: 0.17.0
-
-  agent-canvas@https://codeload.github.com/agentfellows/agent-canvas/tar.gz/c4e9470b8726ccf49646e4f89bc7febfd0bc8d0c:
+  '@agentfellows/canvas@0.1.0':
     dependencies:
       ajv: 8.20.0
+
+  '@agentfellows/sdk@0.5.0':
+    dependencies:
+      openapi-fetch: 0.17.0
 
   ajv@8.20.0:
     dependencies:

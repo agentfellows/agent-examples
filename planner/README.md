@@ -99,9 +99,9 @@ Open <http://localhost:7100> and ask for a plan, for example "We are moving from
 
 ## Versions
 
-- **AgentFellows** with canvases, which is the release after 0.4.5, or a build of its main branch until then.
-- **The SDK** is the published `@agentfellows/sdk` 0.4.5. Its types do not know the canvas routes yet, since they were added after that release. At run time the client calls any route of the server, so the example works as it is, and it is written without types for that reason. At the next AgentFellows release the canvas routes arrive in the SDK's types, and the example moves to that version.
-- **agent-canvas** is not on npm yet, so `package.json` installs it from GitHub at one exact commit, `c4e9470`. The backend serves its renderer files from the installed package, so nothing of it is copied here.
+- **AgentFellows** 0.5.0 or later, the first release with canvases.
+- **The SDK** is the published `@agentfellows/sdk` 0.5.0, whose types include the canvas routes.
+- **agent-canvas** is the published `@agentfellows/canvas` 0.1.0. The backend serves its renderer files from the installed package, so nothing of it is copied here.
 
 ## Developing
 
