@@ -50,7 +50,7 @@ const agent = await orThrow(
 );
 
 // The harnesses that can run without their own tools.
-const NO_SHELL_HARNESSES = ["claude-code", "opencode", "kodelet", "goose"];
+const NO_SHELL_HARNESSES = ["claude-code", "opencode", "goose"];
 const harness = process.env.PLANNER_HARNESS?.trim() || "claude-code";
 
 await orThrow(
